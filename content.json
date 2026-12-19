@@ -484,7 +484,7 @@
     "kind": "spot",
     "project": "project17",
     "parent": "work",
-    "order": 2
+    "order": -1
   },
   "project18": {
     "title": "Circuit 99",
@@ -504,7 +504,7 @@
     "kind": "spot",
     "project": "project18",
     "parent": "work",
-    "order": 3
+    "order": -2
   },
   "project19": {
     "title": "8-bit Register Datapath",
