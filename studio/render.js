@@ -23,7 +23,7 @@ const load = (id) =>
     ([k, v]) =>
       !v.hidden && (!v.project || (data[v.project] && !data[v.project].hidden)),
   );
-const theme = data.theme;
+
 function decorate(el, id) {
   if (!el) return;
   const r = effective(data, id);

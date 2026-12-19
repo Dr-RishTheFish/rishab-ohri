@@ -53,7 +53,7 @@ import {
   same,
   mediaFields,
 } from "./model.js";
-import { validate } from "./validate.js";
+
 import "./admin.css";
 
 const uuid = () => crypto.randomUUID(),
@@ -130,7 +130,7 @@ async function resumeUpload(file) {
     viewport: vp,
   }).promise;
   const png = await new Promise((ok) => canvas.toBlob(ok));
-  await doc.destroy();
+  await doc.loadingTask.destroy();
   return { pdf: await storeFile(file), poster: await storeFile(png) };
 }
 function Icon({ label, icon: I, onClick, active, ...rest }) {
@@ -320,7 +320,17 @@ function Canvas({
       w = doc.defaultView;
     if (!doc.querySelector("header")) return;
     w.scrollTo({ top: pos.current, behavior: "instant" });
-    if (!edit) return;
+    if (!edit) {
+      doc.addEventListener("click", (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        e.preventDefault();
+        doc
+          .getElementById(link.getAttribute("href").slice(1))
+          ?.scrollIntoView();
+      });
+      return;
+    }
     mark();
     let dragging;
     const target = (e) => e.target.closest("[data-record]");
@@ -342,7 +352,9 @@ function Canvas({
         e.preventDefault();
         e.stopPropagation();
         const id = el.dataset.record,
-          overlay = e.target.closest(".bio,.tear-hint");
+          overlay =
+            e.target.closest(".tear-hint") ||
+            (id === "about" && w.innerWidth > 950 && e.target.closest(".bio"));
         const box = el.getBoundingClientRect();
         const handle = e.target.closest(".visual,.still,.mat");
         dragging = {
@@ -430,6 +442,7 @@ function Canvas({
         }}
       >
         <iframe
+          key={edit ? "edit" : "preview"}
           title="Portfolio canvas"
           ref={frame}
           data-edit={edit ? "true" : undefined}

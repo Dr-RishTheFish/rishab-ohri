@@ -30,6 +30,9 @@ for (let f of [
   "mark.svg",
 ])
   cp(f, "dist/" + f, { recursive: true });
+// Keep the résumé URL used by external links current after replacements.
+if (d.resume.pdf !== "Rishab-Ohri.pdf")
+  cp("assets/" + d.resume.pdf, "dist/assets/Rishab-Ohri.pdf");
 write(
   "dist/index.html",
   read("index.html", "utf8").replace(
