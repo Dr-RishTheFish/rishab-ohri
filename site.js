@@ -530,3 +530,30 @@ cinema.addEventListener("close", () => {
   screening.removeAttribute("src");
   screening.load();
 });
+
+const resume = $("#resume");
+const resumePage = $(".resume-page");
+const zoom = $("#zoom");
+function setResumeZoom(enlarged) {
+  resumePage.classList.toggle("enlarged", enlarged);
+  zoom.textContent = enlarged ? "Fit width" : "Zoom in";
+  zoom.setAttribute("aria-pressed", String(enlarged));
+}
+document.querySelectorAll("[data-preview]").forEach(link => {
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setResumeZoom(false);
+    resume.showModal();
+    resumePage.scrollTo(0, 0);
+  };
+});
+zoom.onclick = () => {
+  const fraction = resumePage.scrollTop / resumePage.scrollHeight;
+  setResumeZoom(!resumePage.classList.contains("enlarged"));
+  resumePage.scrollTop = fraction * resumePage.scrollHeight;
+};
+resume.querySelector(".close").onclick = () => resume.close();
+resume.onclick = event => {
+  if (event.target === resume) resume.close();
+};

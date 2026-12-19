@@ -148,14 +148,6 @@ nav a:not(.pill, .brand):hover,
   font-weight: 520;
   letter-spacing: -0.015em;
 }
-.availability i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #10835a;
-  box-shadow: 0 0 0 4px #16925c1c;
-  margin: 0 2px 0 4px;
-}
 h1 {
   font-size: clamp(5rem, 7.7vw, 9rem);
   font-weight: 660;
@@ -1243,10 +1235,6 @@ dialog form {
   }
 }
 
-footer .availability i {
-  background: #71dbab;
-  box-shadow: 0 0 0 4px #71dbab24;
-}
 footer .email button {
   border-color: #becad8;
 }
@@ -1374,4 +1362,33 @@ footer .email button:hover {
 @keyframes preview-second {
   0%, 60%, 100% { opacity: 0; }
   68%, 92% { opacity: 1; }
+}
+
+.resume-actions, .resume-bar {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:.9rem;
+}
+.resume-actions {
+  justify-content:flex-end;
+  margin-top:24px;
+  border-top:1px solid #ffffff30;
+  padding-top:24px;
+  flex-wrap:wrap;
+}
+.resume-actions .pill {background:#f5f6ff;color:#111831}
+.resume-actions .pill:hover {background:#cceaff}
+.resume-actions [data-preview]:hover, .resume-bar a:hover {text-decoration:underline}
+#resume {max-width:960px;overflow:hidden;background:white}
+.resume-bar {padding:10px 14px 10px 20px;background:#f2f5f9}
+.resume-bar .close {margin:0}
+.resume-bar a {margin-right:auto}
+.resume-page {overflow:auto;max-height:calc(90dvh - 62px)}
+.resume-page img {width:100%;max-width:none}
+.resume-page.enlarged img {width:max(150%,900px)}
+@media(max-width:480px){
+  .resume-actions {justify-content:space-between;gap:8px;font-size:.83rem}
+  .resume-actions .pill {padding:12px;font-size:.83rem}
+  .resume-actions .pill svg {margin-right:5px}
 }

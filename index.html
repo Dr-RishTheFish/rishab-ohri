@@ -60,7 +60,7 @@
         >
       </nav>
       <div class="intro wrap">
-        <p class="availability"><i></i> Open to Summer 2027 internships</p>
+        <p class="availability">Open to Summer 2027 internships</p>
         <h1>Rishab Ohri<span aria-hidden="true"></span></h1>
         <p class="lead">
           Computer engineering student at UT Dallas. <br />I build native apps,
@@ -88,7 +88,7 @@
               /></svg
             >LinkedIn</a
           >
-          <a href="assets/Rishab-Ohri.pdf" target="_blank"
+          <a href="assets/Rishab-Ohri.pdf" data-preview aria-haspopup="dialog"
             ><svg viewBox="0 0 24 24">
               <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6" /></svg
             >Résumé</a
@@ -313,8 +313,8 @@
               <strong>FIRST Robotics</strong
               ><span>World Championship qualifier</span>
             </div>
-            <a class="pill" href="assets/Rishab-Ohri.pdf" download
-              >Download résumé</a
+            <a class="pill" href="assets/Rishab-Ohri.pdf" data-preview aria-haspopup="dialog"
+              >View résumé</a
             >
           </div>
         </div>
@@ -322,7 +322,7 @@
     </main>
     <footer id="contact">
       <div class="wrap">
-        <p class="availability"><i></i> Open to Summer 2027 internships</p>
+        <p class="availability">Open to Summer 2027 internships</p>
         <h2>Get in touch</h2>
         <div class="email">
           <a href="mailto:rxo240006@utdallas.edu">rxo240006@utdallas.edu</a
@@ -334,6 +334,13 @@
           ><a href="https://www.linkedin.com/in/rishab-ohri-7a053b227/"
             >LinkedIn</a
           ><a href="#top">Back to top</a>
+        </div>
+        <div class="resume-actions">
+          <a href="assets/Rishab-Ohri.pdf" data-preview aria-haspopup="dialog">View résumé</a>
+          <a class="pill" href="assets/Rishab-Ohri.pdf" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            Download résumé
+          </a>
         </div>
       </div>
     </footer>
@@ -352,6 +359,16 @@
       <div class="moviebar">
         <button id="earlier">Previous film</button><span id="which-film"></span
         ><button id="later">Next film</button>
+      </div>
+    </dialog>
+    <dialog id="resume" aria-label="Rishab Ohri’s résumé">
+      <div class="resume-bar">
+        <a href="assets/Rishab-Ohri.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+        <button id="zoom" aria-pressed="false">Zoom in</button>
+        <button class="close" aria-label="Close résumé" autofocus>×</button>
+      </div>
+      <div class="resume-page" tabindex="0">
+        <img loading="lazy" src="assets/resume.png" alt="Rishab Ohri’s one-page résumé. Use Open PDF for selectable text and links." />
       </div>
     </dialog>
   </body>
