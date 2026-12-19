@@ -440,7 +440,8 @@
     "kind": "spot",
     "project": "project15",
     "parent": "work",
-    "order": 0
+    "order": 0,
+    "span": 1
   },
   "project16": {
     "title": "Slipeme",
