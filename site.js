@@ -290,6 +290,11 @@ function openDetail(p) {
 modal.onclick = (e) => {
   if (e.target === modal) modal.close();
 };
+const previewObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries)
+    entry.target.classList.toggle("in-view", entry.isIntersecting);
+});
+let labIndex = 0;
 projects.forEach((p) => {
   let btn = document.createElement("button");
   btn.className = "project";
@@ -304,6 +309,21 @@ projects.forEach((p) => {
     "</strong><small>" +
     p.meta +
     '</small></div><span class="plus" aria-hidden="true">+</span></div>';
+  if (p.lab || p.visual === "robot") {
+    const panel = btn.querySelector(".visual");
+    const frames = p.lab
+      ? [p.repo + "-waveform.png", p.repo + "-rtl.png"]
+      : [p.art, p.extra];
+    if (p.lab) panel.style.setProperty("--stagger", labIndex++ * 1.25 + "s");
+    for (const file of frames) {
+      const frame = new Image();
+      frame.alt = "";
+      frame.className = "preview-frame";
+      frame.src = "assets/" + file;
+      panel.append(frame);
+    }
+    previewObserver.observe(panel);
+  }
   btn.onclick = () => openDetail(p);
   $(p.lab ? "#labs" : "#projects").append(btn);
 });
