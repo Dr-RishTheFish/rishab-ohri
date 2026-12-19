@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rishab Ohri — Computer Engineering & Design</title>
+    <meta
+      name="description"
+      content="Rishab Ohri builds native apps, embedded systems and digital hardware at UT Dallas. Explore working prototypes, code and graphic design."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" as="image" href="assets/lake.webp" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/inter.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+    <script defer src="archive.js"></script>
+    <link rel="canonical" href="https://rishab-ohri.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rishab-ohri.vercel.app/" />
+    <meta
+      property="og:title"
+      content="Rishab Ohri — Engineering &amp; Design"
+    />
+    <meta
+      property="og:description"
+      content="Explore my robotics, computer architecture and software projects, launch films and graphic design."
+    />
+    <meta
+      property="og:image"
+      content="https://rishab-ohri.vercel.app/assets/portfolio.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Rishab Ohri’s portfolio, with a pixel-art lakeside workspace"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#work">Skip to work</a>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="#top" aria-label="Rishab Ohri home"
+          ><img src="mark.svg" alt="" width="56"
+        /></a>
+        <a href="#work">Work</a><a href="#archive">Projects</a
+        ><a href="#experience">Experience</a
+        ><a class="filmnav" href="#films">Films</a><a href="#design">Design</a
+        ><a href="#about">About</a
+        ><a class="pill" aria-label="Get in touch" href="#contact"
+          ><svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="m3 6 9 7 9-7" /></svg
+          ><span>Get in touch</span></a
+        >
+      </nav>
+      <div class="intro wrap">
+        <p class="availability"><i></i> Open to Summer 2027 internships</p>
+        <h1>Rishab Ohri<span aria-hidden="true"></span></h1>
+        <p class="lead">
+          Computer engineering student at UT Dallas. <br />I build native apps,
+          robots and digital circuits.
+        </p>
+        <div class="social">
+          <a
+            href="https://github.com/Dr-RishTheFish"
+            target="_blank"
+            rel="noopener"
+            ><svg class="solid" viewBox="0 0 24 24">
+              <path
+                d="M12 .7a11.6 11.6 0 0 0-3.67 22.59c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.36-3.91-1.36-.52-1.35-1.29-1.71-1.29-1.71-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.04 1.77 2.72 1.26 3.38.96.11-.74.41-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.73 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.47.12-3.08 0 0 .98-.31 3.19 1.19a11.3 11.3 0 0 1 5.8 0c2.21-1.5 3.19-1.19 3.19-1.19.64 1.61.24 2.79.12 3.08a4.5 4.5 0 0 1 1.2 3.13c0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"
+              /></svg
+            >GitHub</a
+          >
+          <a
+            href="https://www.linkedin.com/in/rishab-ohri-7a053b227/"
+            target="_blank"
+            rel="noopener"
+            ><svg class="solid" viewBox="0 0 24 24">
+              <path
+                fill-rule="evenodd"
+                d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm1 8h3.5v11H4zm1.75-5.6a2 2 0 1 0 0 4 2 2 0 1 0 0-4zM10 9h3.3v1.5c.7-1.2 1.8-1.9 3.4-1.9 3 0 3.9 1.9 3.9 5.1V20h-3.4v-5.6c0-1.4-.1-2.8-1.8-2.8s-2 1.3-2 2.7V20H10z"
+              /></svg
+            >LinkedIn</a
+          >
+          <a href="assets/Rishab-Ohri.pdf" target="_blank"
+            ><svg viewBox="0 0 24 24">
+              <path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6" /></svg
+            >Résumé</a
+          >
+        </div>
+      </div>
+      <button
+        id="sound"
+        aria-pressed="false"
+        aria-label="Play lakeside ambience"
+      >
+        <b></b><b></b><b></b><b></b><b></b><span>Sound off</span>
+      </button>
+    </header>
+    <main class="wrap">
+      <section id="work">
+        <div class="heading">
+          <h2>Selected work</h2>
+          <div class="filters" aria-label="Filter projects">
+            <button aria-pressed="true">All</button
+            ><button aria-pressed="false">Software</button
+            ><button aria-pressed="false">Hardware</button>
+          </div>
+        </div>
+        <div id="projects" class="grid"></div>
+        <div id="architecture">
+          <h3>Computer architecture</h3>
+          <div class="grid" id="labs"></div>
+        </div>
+      </section>
+      <section id="archive">
+        <div class="heading">
+          <h2>All projects</h2>
+          <input
+            id="lookup"
+            type="search"
+            aria-label="Search projects or technologies"
+            placeholder="Search projects or tech"
+          />
+        </div>
+        <div class="archive-tools">
+          <div id="categories" role="group" aria-label="Project category"></div>
+          <span id="amount" role="status"></span>
+        </div>
+        <div id="collection"></div>
+        <div class="expand">
+          <button class="pill" id="more" aria-controls="collection"></button>
+        </div>
+      </section>
+      <section id="experience">
+        <h2>Work experience</h2>
+        <article>
+          <div class="stamp" style="background: #dbede1; color: #14513c">B</div>
+          <div>
+            <h3>Big Brainbox</h3>
+            <strong>IT Administrator &amp; STEM Teacher</strong>
+            <p>
+              I manage devices and resolve 100–200 support tickets a month. I
+              also design and teach computer science lessons for more than 100
+              students.
+            </p>
+          </div>
+          <time>May 2025 – Present</time>
+        </article>
+        <article>
+          <div class="stamp" style="background: #ffe2c6; color: #984508">F</div>
+          <div>
+            <h3>FunAsiA Radio</h3>
+            <strong>User Research &amp; Audio Engineering Intern</strong>
+            <p>
+              I produced radio scripts and campaign artwork, then used Python
+              and audience research to help the sales team pitch new clients.
+            </p>
+          </div>
+          <time>Mar 2023 – May 2025</time>
+        </article>
+        <article>
+          <div class="stamp" style="background: #fce2d6; color: #b64913">
+            UTD
+          </div>
+          <div>
+            <h3>University of Texas at Dallas</h3>
+            <strong>Machine Learning &amp; AI Research Intern</strong>
+          </div>
+          <time>Jun – Aug 2024</time>
+        </article>
+        <article>
+          <div class="stamp" style="background: #d9e9fc; color: #275993">J</div>
+          <div>
+            <h3>OnlineJavaBootCampUSA</h3>
+            <strong>Online Java Instructor · Self-employed</strong>
+          </div>
+          <time>Jun – Jul 2023</time>
+        </article>
+      </section>
+      <section id="films" aria-labelledby="launch-title">
+        <h2 id="launch-title">Launch films</h2>
+        <div class="reels">
+          <button
+            class="film"
+            data-film="shifter"
+            aria-label="Play Codex Shifter, 0:26"
+          >
+            <span class="still"
+              ><img
+                loading="lazy"
+                width="1280"
+                height="720"
+                src="films/shifter.jpg"
+                alt=""
+              /><span class="playmark" aria-hidden="true"></span
+              ><span class="runtime">0:26</span></span
+            >
+            <strong>Codex Shifter</strong
+            ><span class="blurb"
+              >Change models and reasoning effort with a gear shift.</span
+            ></button
+          ><button
+            class="film"
+            data-film="keyboard"
+            aria-label="Play Keyboard Sounder, 0:24"
+          >
+            <span class="still"
+              ><img
+                loading="lazy"
+                width="1280"
+                height="720"
+                src="films/keyboard.jpg"
+                alt=""
+              /><span class="playmark" aria-hidden="true"></span
+              ><span class="runtime">0:24</span></span
+            >
+            <strong>Keyboard Sounder</strong
+            ><span class="blurb"
+              >Hear each keystroke move across the stereo field.</span
+            ></button
+          ><button
+            class="film"
+            data-film="slipeme"
+            aria-label="Play Slipeme, 0:44"
+          >
+            <span class="still"
+              ><img
+                loading="lazy"
+                width="1280"
+                height="720"
+                src="films/slipeme.jpg"
+                alt=""
+              /><span class="playmark" aria-hidden="true"></span
+              ><span class="runtime">0:44</span></span
+            >
+            <strong>Slipeme</strong
+            ><span class="blurb"
+              >Sort files with swipes and head gestures.</span
+            >
+          </button>
+        </div>
+      </section>
+      <section id="design">
+        <div class="heading"><h2>Graphic design</h2></div>
+        <div class="railhead">
+          <p>
+            Event posters, motion pieces and app graphics.
+            <a
+              href="https://rishabohri.my.canva.site/"
+              target="_blank"
+              rel="noopener"
+              >Original Canva portfolio</a
+            >
+          </p>
+          <div class="controls">
+            <button id="prev">Prev</button
+            ><span id="count" aria-live="polite"></span
+            ><button id="next">Next</button>
+          </div>
+        </div>
+        <div
+          class="rail"
+          id="art"
+          role="region"
+          aria-label="Graphic design gallery"
+        ></div>
+      </section>
+      <section id="about">
+        <img
+          loading="lazy"
+          style="height: auto"
+          src="assets/portrait.webp"
+          alt="Rishab Ohri"
+        />
+        <div>
+          <h2>About me</h2>
+          <p>
+            I’m Rishab, a computer engineering student in Dallas graduating in
+            spring 2028. I like projects where I can see or hear the result of a
+            small change in code, whether that’s a robot taking a cleaner turn
+            or a keystroke landing in the right ear.
+          </p>
+          <div class="line">
+            <strong>UT Dallas</strong><span>BS in Computer Engineering</span>
+          </div>
+          <div class="line">
+            <strong>Cisco</strong><span>Certified Network Associate</span>
+          </div>
+          <div class="line">
+            <strong>FIRST Robotics</strong
+            ><span>World Championship qualifier</span>
+          </div>
+          <a class="pill" href="assets/Rishab-Ohri.pdf" download
+            >Download résumé</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <p class="availability"><i></i> Open to Summer 2027 internships</p>
+        <h2>Get in touch</h2>
+        <div class="email">
+          <a href="mailto:rxo240006@utdallas.edu">rxo240006@utdallas.edu</a
+          ><button id="copy">Copy email</button>
+        </div>
+        <div class="end">
+          <span>Rishab Ohri © 2026</span
+          ><a href="https://github.com/Dr-RishTheFish">GitHub</a
+          ><a href="https://www.linkedin.com/in/rishab-ohri-7a053b227/"
+            >LinkedIn</a
+          ><a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="title">
+      <form method="dialog">
+        <button aria-label="Close" class="close">×</button>
+      </form>
+      <div id="detail"></div>
+    </dialog>
+    <dialog id="cinema" aria-labelledby="movie-name">
+      <div class="moviebar">
+        <h3 id="movie-name"></h3>
+        <button aria-label="Close film" class="exitfilm">×</button>
+      </div>
+      <video playsinline controls preload="none"></video>
+      <div class="moviebar">
+        <button id="earlier">Previous film</button><span id="which-film"></span
+        ><button id="later">Next film</button>
+      </div>
+    </dialog>
+  </body>
+</html>
