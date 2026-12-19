@@ -59,9 +59,23 @@ const headers = (token) => ({
   Accept: "application/vnd.github+json",
   "User-Agent": "RO-Studio",
 });
+// Check the live identity, not the login hint or the display name.
+// A revoked GitHub session must not continue to authorize private storage.
+async function currentOwner(token) {
+  const response = await fetch("https://api.github.com/user", {
+    headers: headers(token),
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(8000),
+  });
+  if (response.status === 401) return false;
+  if (!response.ok)
+    fail("GitHub could not verify access. Try again shortly.", 503);
+  return (await response.json()).id === owner;
+}
 // Compression adds a weak prefix on some GETs. The Blob write API
 // expects the original quoted tag returned by PUT.
-const writeTag = value => value?.replace(/^W\//, "");
+const writeTag = (value) => value?.replace(/^W\//, "");
 const priv = { access: "private", useCache: false };
 const idCheck = (id) => {
   if (!/^[a-f0-9-]{36}$/.test(id)) fail("Invalid draft");
@@ -147,15 +161,18 @@ export default async function handler(req, res) {
       });
       const token = (await r.json()).access_token;
       if (!token) return redirect("/admin?error=login");
-      const user = await (
-        await fetch("https://api.github.com/user", { headers: headers(token) })
-      ).json();
-      if (user.id !== owner) return redirect("/admin?error=owner");
+      if (!(await currentOwner(token))) {
+        res.setHeader("Set-Cookie", [
+          cookie("State", "", 0),
+          cookie("Session", "", 0),
+        ]);
+        return redirect("/admin?error=owner");
+      }
       res.setHeader("Set-Cookie", [
         cookie("State", "", 0),
         cookie(
           "Session",
-          seal({ token, id: user.id, exp: Date.now() + 6 * 3600000 }),
+          seal({ token, id: owner, exp: Date.now() + 6 * 3600000 }),
           21600,
         ),
       ]);
@@ -168,6 +185,10 @@ export default async function handler(req, res) {
     if (op === "logout" && post) {
       res.setHeader("Set-Cookie", cookie("Session", "", 0));
       return send({ ok: true });
+    }
+    if (!(await currentOwner(token))) {
+      res.setHeader("Set-Cookie", cookie("Session", "", 0));
+      fail("Sign in with the owner account.", 401);
     }
     async function git(url, data, method = "POST") {
       const response = await fetch(repo + url, {
@@ -230,7 +251,9 @@ export default async function handler(req, res) {
           access: "private",
           addRandomSuffix: false,
           contentType: "application/json",
-          ...(body.etag ? { ifMatch: writeTag(body.etag) } : { allowOverwrite: false }),
+          ...(body.etag
+            ? { ifMatch: writeTag(body.etag) }
+            : { allowOverwrite: false }),
         },
       );
       return send({ etag: file.etag });
@@ -376,22 +399,19 @@ export default async function handler(req, res) {
     fail("Unknown operation", 404);
   } catch (e) {
     if (
-      e.name?.includes("Precondition") || e.message?.includes("ETag mismatch") ||
+      e.name?.includes("Precondition") ||
+      e.message?.includes("ETag mismatch") ||
       e.message?.includes("already exists")
     )
-      return res
-        .status(409)
-        .json({
-          error: "A newer save exists. Create a copy to keep both versions.",
-        });
+      return res.status(409).json({
+        error: "A newer save exists. Create a copy to keep both versions.",
+      });
     if (!e.public)
       console.error("Studio request failed:", e.name, req.query.op);
-    return res
-      .status(e.public ? e.status : 500)
-      .json({
-        error: e.public
-          ? e.message
-          : "Could not complete this action. Your edits are still here. Check the connection and retry.",
-      });
+    return res.status(e.public ? e.status : 500).json({
+      error: e.public
+        ? e.message
+        : "Could not complete this action. Your edits are still here. Check the connection and retry.",
+    });
   }
 }
