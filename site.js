@@ -322,7 +322,15 @@ function showArt(i) {
   slide(i);
   viewing = current;
   const [art, title, intro, body, video] = artwork[current];
-  openDetail({ art, title, intro, body, video, design: true, index: current });
+  openDetail({
+    art,
+    title,
+    intro: "Paid design work · " + intro,
+    body,
+    video,
+    design: true,
+    index: current,
+  });
 }
 modal.addEventListener("close", () => {
   detail.querySelector("video")?.pause();

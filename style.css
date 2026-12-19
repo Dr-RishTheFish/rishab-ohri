@@ -811,6 +811,10 @@ dialog form {
   flex-wrap: wrap;
   color: #485161;
 }
+.railhead p {
+  max-width: 62ch;
+}
+#experience a,
 .railhead a {
   text-decoration: underline;
   text-underline-offset: 4px;
