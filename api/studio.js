@@ -59,6 +59,9 @@ const headers = (token) => ({
   Accept: "application/vnd.github+json",
   "User-Agent": "RO-Studio",
 });
+// Compression adds a weak prefix on some GETs. The Blob write API
+// expects the original quoted tag returned by PUT.
+const writeTag = value => value?.replace(/^W\//, "");
 const priv = { access: "private", useCache: false };
 const idCheck = (id) => {
   if (!/^[a-f0-9-]{36}$/.test(id)) fail("Invalid draft");
@@ -215,7 +218,7 @@ export default async function handler(req, res) {
         const file = await readBlob(loc);
         return send({
           ...(await new Response(file.stream).json()),
-          etag: file.blob.etag,
+          etag: writeTag(file.blob.etag),
         });
       }
       validate(body.data, false);
@@ -227,7 +230,7 @@ export default async function handler(req, res) {
           access: "private",
           addRandomSuffix: false,
           contentType: "application/json",
-          ...(body.etag ? { ifMatch: body.etag } : { allowOverwrite: false }),
+          ...(body.etag ? { ifMatch: writeTag(body.etag) } : { allowOverwrite: false }),
         },
       );
       return send({ etag: file.etag });
@@ -373,7 +376,7 @@ export default async function handler(req, res) {
     fail("Unknown operation", 404);
   } catch (e) {
     if (
-      e.name?.includes("Precondition") ||
+      e.name?.includes("Precondition") || e.message?.includes("ETag mismatch") ||
       e.message?.includes("already exists")
     )
       return res
