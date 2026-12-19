@@ -1,4 +1,5 @@
 (() => {
+  if(!window.roSilk)return;
   const hero = document.querySelector("header"),
     canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
@@ -231,5 +232,5 @@
       hero.addEventListener(name, end);
     canvas.addEventListener("webglcontextlost", () => canvas.remove());
   };
-  image.src = "assets/workbench.png";
+  image.src = window.roSilk;
 })();

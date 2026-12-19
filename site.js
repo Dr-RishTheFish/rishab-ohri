@@ -1,131 +1,17 @@
 const $ = (s) => document.querySelector(s),
   gh = "https://github.com/Dr-RishTheFish/";
 const robot = `<svg viewBox="0 0 500 265" role="img" aria-label="Illustration of a robot sweeping a taped course"><rect x="11" y="12" width="478" height="241" rx="10" stroke="#64869d" stroke-width="2"/><path d="M49 213V77q0-60 33-32t33 32" opacity="0"/><g fill="none" stroke-linecap="round"><path class="route" d="M49 218V78a33 33 0 0 1 66 0v108a33 33 0 0 0 66 0V78a33 33 0 0 1 66 0v108a33 33 0 0 0 66 0V78a33 33 0 0 1 66 0v67" stroke="#56eac4" stroke-width="6"/><path stroke="#8daaba" stroke-dasharray="5 10" stroke-width="5" d="M379 145v41a33 33 0 0 0 66 0V45"/></g><circle cx="49" cy="218" r="9" fill="#56eac4"/><g transform="translate(379 145)"><circle r="49" fill="#101d2e" stroke="#b8daeb" stroke-width="3"/><rect x="-30" y="-32" width="60" height="60" rx="5" fill="#ef5246"/><path d="M-36 26Q0 62 36 26" stroke="#ffbd63" stroke-width="7"/><rect x="-15" y="-16" width="30" height="30" rx="3" fill="#192835"/><path d="M-24-24v48M24-24v48" stroke="white" stroke-width="4" stroke-dasharray="3 5"/><path d="M-44-19v38M44-19v38" stroke="#819cae" stroke-width="15"/><circle cy="-23" r="4" fill="#6afde6"/></g></svg>`;
-const projects = [
-  {
-    title: "Keyboard Sounder",
-    type: "Software",
-    meta: "macOS · Swift, Core Audio & C11",
-    art: "keyboard.webp",
-    intro:
-      "I wanted the sound of a mechanical keyboard without carrying one around with my MacBook. The app plays a different sample when a key goes down and when it comes back up.",
-    body: "Each key has a position in the stereo field. A lock-free C11 ring buffer passes commands from Swift to the 48 kHz mixer, so the audio thread can keep playing while new keystrokes arrive.",
-    repo: "KeyboardSounder",
-    demo: "https://keyboard-sounder.vercel.app/",
-    keys: true,
-  },
-  {
-    title: "Slipeme",
-    type: "Software",
-    meta: "iPhone & Mac · SwiftUI, Vision & Core Motion",
-    art: "slipeme.webp",
-    extra: "gestures.webp",
-    intro:
-      "My Downloads folder often has two copies of the same thing, a ZIP file and the folder I unpacked. I built Slipeme to review those files one card at a time, then brought the interaction to my iPhone photo library.",
-    body: "A double nod queues an item and a head shake keeps it. Motion data from compatible AirPods or a camera drives the gesture controls. I added a review step so a misread gesture can be corrected before anything goes to Trash.",
-    repo: "slipeme-ios",
-    demo: "https://slipeme.vercel.app/",
-    mac: "slipeme",
-  },
-  {
-    title: "Autonomous Robotic Vacuum",
-    type: "Hardware",
-    meta: "Robotics · Embedded C, MSP432",
-    art: "robot.webp",
-    extra: "collision.webp",
-    intro:
-      "In a three-person embedded systems team at UT Dallas, I tested how an autonomous robot handled corners, drift and overlap. The sensor array stood in for the vacuum intake on our prototype.",
-    body: "The robot follows the taped edge using infrared sensors, then balances wheel encoder counts on straight passes. After a bumper hit, it backs up, turns 180° and switches the next turn direction. Our lab trials took about 84 seconds in safe mode and 60 in fast mode. Safe mode stopped more consistently.",
-    repo: "eece4370-rslk-vacuum",
-    visual: "robot",
-  },
-  {
-    title: "Circuit 99",
-    type: "Software",
-    meta: "iOS · Swift, Canvas & SwiftData",
-    art: "circuit.webp",
-    intro:
-      "What if a circuit problem could unlock an elevator? In Circuit 99, players repair networks and adjust components across ten playable floors, from Ohm’s law to Kirchhoff’s rules.",
-    body: "A Swift solver uses modified nodal analysis and Gaussian elimination with partial pivoting. It recalculates voltage, current and power as the player changes the circuit. A seed keeps each replay reproducible.",
-    repo: "Circuit99",
-    visual: "phones",
-  },
-  {
-    title: "8-bit Register Datapath",
-    type: "Hardware",
-    repo: "ce4304-register-alu",
-    lab: true,
-    meta: "Register file · Verilog, Vivado",
-    intro:
-      "I built a seven-register datapath with two independent read selectors and a decoder that chooses which register gets the result on the next rising edge.",
-    body: "I held R2 and R3 at 0xAA and 0xCC and swept all eight operations into R1. The average exposed an important edge case. The sum needs nine bits, so dropping the carry before dividing would give 0x3B instead of 0xBB.",
-    alu: true,
-  },
-  {
-    title: "Signed Booth Multiplier",
-    lab: true,
-    repo: "ce4304-booth32",
-    type: "Hardware",
-    meta: "Computer architecture · Verilog, Vivado",
-
-    intro:
-      "The illustration shows a four-bit example. I built a 32-bit signed multiplier that reuses a single adder and subtractor over 32 iterations. Each step looks at a pair of bits to decide whether to add, subtract or simply shift.",
-    body: "All five simulation cases passed, including three with negative inputs. Vivado reported 113 LUTs and 136 flip-flops. Under a 10 ns clock constraint, the reported post-synthesis path had +3.494 ns of setup slack.",
-    calc: true,
-  },
-  {
-    title: "Floating-Point Multiplier",
-    type: "Hardware",
-    meta: "Digital design · Verilog, RTL simulation",
-    lab: true,
-    repo: "ce4304-fp32",
-    intro:
-      "I split single-precision multiplication into sign, exponent and significand logic, followed by normalization and rounding. The 24-bit significand multiplier combines partial products in a carry-save tree.",
-    body: "All 5,620 checks passed across the adder trees, significand multiplier and eight end-to-end cases. I checked overflow, underflow and invalid-operation signals in simulation. The design used 1,480 LUTs and 99 flip-flops. The reported timing path missed its 10 ns target by 4.925 ns. The next design change I’d test is a pipeline register inside the multiplication path.",
-    bits: true,
-  },
-];
-const artwork = [
-  ["silk.webp", "Shravanamasam sale", "House of Aakriti · Social campaign"],
-  [
-    "invitation.webp",
-    "House of Aakriti",
-    "Trunk show · Video invitation",
-    "",
-    "invitation.mp4",
-  ],
-  [
-    "sale.webp",
-    "Shravanamasam in motion",
-    "House of Aakriti · Sale video",
-    "",
-    "sale.mp4",
-  ],
-  ["newyear.webp", "New Year 2025", "Tandoori Flame · Holiday campaign"],
-  ["giving.webp", "Christmas greetings", "Tandoori Flame · Holiday campaign"],
-  ["show.webp", "Rajiv Thakur", "The Kapil Sharma Show · Green room sign"],
-  [
-    "poster.webp",
-    "Feel every keystroke",
-    "Keyboard Sounder · Launch graphic",
-    "A mechanical keyboard, a warm paper texture and a few orange keys introduce a product you normally experience through sound.",
-  ],
-  [
-    "swipe.webp",
-    "Swipe to queue",
-    "Slipeme · Interaction graphic",
-    "The tilted file card and warm red glow show the action before a user tries it.",
-  ],
-];
+const { projects, artwork, media, decorate } = window.portfolio;
 const img = (file, alt) =>
-  '<img loading="lazy" src="assets/' + file + '" alt="' + alt + '">';
+  '<img loading="lazy" src="' + media(file) + '" alt="' + alt + '">';
+const cardVisual = (p) => (p.cover ? img(p.cover, p.title) : visual(p));
 const visual = (p) =>
   p.visual === "robot"
     ? robot
     : p.visual === "phones"
       ? img("lift.webp", "Elevator") + img("circuit.webp", "Ohm’s law puzzle")
       : p.lab
-        ? img(p.repo + ".svg", p.title + " illustration")
+        ? img(p.diagram + ".svg", p.title + " illustration")
         : img(p.art, p.title + " interface");
 const modal = $("dialog"),
   detail = $("#detail");
@@ -136,10 +22,10 @@ function openDetail(p) {
     "</h2>" +
     (p.design
       ? p.video
-        ? '<video controls playsinline preload="metadata" poster="assets/' +
-          p.art +
-          '" src="assets/' +
-          p.video +
+        ? '<video controls playsinline preload="metadata" poster="' +
+          media(p.art) +
+          '" src="' +
+          media(p.video) +
           '"></video>'
         : img(p.art, p.title)
       : p.lab
@@ -258,7 +144,7 @@ function openDetail(p) {
       ["waveform", "Vivado simulation"],
       ["rtl", "RTL schematic"],
     ]) {
-      let name = p.repo + "-" + file + ".png";
+      let name = p.diagram + "-" + file + ".png";
       detail.insertAdjacentHTML(
         "beforeend",
         "<h3>" +
@@ -303,23 +189,24 @@ projects.forEach((p) => {
     '<div class="visual ' +
     (p.visual || "") +
     '">' +
-    visual(p) +
+    cardVisual(p) +
     '</div><div class="caption"><div><strong>' +
     p.title +
     "</strong><small>" +
     p.meta +
     '</small></div><span class="plus" aria-hidden="true">+</span></div>';
-  if (p.lab || p.visual === "robot") {
+  decorate(btn, p.id);
+  if (!p.cover && (p.lab || p.visual === "robot")) {
     const panel = btn.querySelector(".visual");
     const frames = p.lab
-      ? [p.repo + "-waveform.png", p.repo + "-rtl.png"]
+      ? [p.diagram + "-waveform.png", p.diagram + "-rtl.png"]
       : [p.art, p.extra];
     if (p.lab) panel.style.setProperty("--stagger", labIndex++ * 1.25 + "s");
     for (const file of frames) {
       const frame = new Image();
       frame.alt = "";
       frame.className = "preview-frame";
-      frame.src = "assets/" + file;
+      frame.src = media(file);
       panel.append(frame);
     }
     previewObserver.observe(panel);
@@ -334,11 +221,13 @@ const position = (i) =>
 let current = 0,
   viewing = null;
 function slide(i) {
+  if (!total) return;
   current = (i + total) % total;
   rail.scrollTo({ left: rail.children[current].offsetLeft });
   $("#count").textContent = position(current);
 }
 function showArt(i) {
+  if (!total) return;
   slide(i);
   viewing = current;
   const [art, title, intro, body, video] = artwork[current];
@@ -368,6 +257,7 @@ artwork.forEach(([art, title, meta, body, video], i) => {
     "</strong><small>" +
     meta +
     "</small>";
+  decorate(btn, artwork[i][5]);
   btn.onclick = () => showArt(i);
   rail.append(btn);
 });
@@ -506,13 +396,14 @@ const cinema = $("#cinema"),
   films = [...document.querySelectorAll(".film")];
 let selectedFilm = 0;
 function watch(i) {
+  if (!films.length) return;
   selectedFilm = (i + films.length) % films.length;
   const b = films[selectedFilm],
-    file = "films/" + b.dataset.film;
+    file = b.dataset.film;
   $("#movie-name").textContent = b.querySelector("strong").textContent;
   $("#which-film").textContent = selectedFilm + 1 + " / " + films.length;
-  screening.poster = file + ".jpg";
-  screening.src = file + ".mp4";
+  screening.poster = b.querySelector("img").src;
+  screening.src = file;
   if (!cinema.open) cinema.showModal();
   screening.play().catch(() => {
     /* The native controls remain available. */
@@ -539,9 +430,10 @@ function setResumeZoom(enlarged) {
   zoom.textContent = enlarged ? "Fit width" : "Zoom in";
   zoom.setAttribute("aria-pressed", String(enlarged));
 }
-document.querySelectorAll("[data-preview]").forEach(link => {
-  link.onclick = event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+document.querySelectorAll("[data-preview]").forEach((link) => {
+  link.onclick = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
     event.preventDefault();
     setResumeZoom(false);
     resume.showModal();
@@ -554,6 +446,6 @@ zoom.onclick = () => {
   resumePage.scrollTop = fraction * resumePage.scrollHeight;
 };
 resume.querySelector(".close").onclick = () => resume.close();
-resume.onclick = event => {
+resume.onclick = (event) => {
   if (event.target === resume) resume.close();
 };

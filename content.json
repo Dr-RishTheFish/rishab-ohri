@@ -1,0 +1,571 @@
+{
+  "hero": {
+    "kind": "hero",
+    "title": "Rishab Ohri",
+    "status": "Open to Summer 2027 internships",
+    "description": "Computer engineering student at UT Dallas.\nI build native apps, robots and digital circuits.",
+    "art": "workbench.png",
+    "silk": true,
+    "hint": "tear me!"
+  },
+  "theme": {
+    "kind": "theme",
+    "title": "Styles",
+    "font": "Inter",
+    "background": "#fcfcfa",
+    "color": "#101c2b"
+  },
+  "contact": {
+    "kind": "contact",
+    "title": "Get in touch",
+    "email": "rxo240006@utdallas.edu",
+    "github": "https://github.com/Dr-RishTheFish",
+    "linkedin": "https://www.linkedin.com/in/rishab-ohri-7a053b227/",
+    "credit": "Rishab Ohri © 2026"
+  },
+  "resume": {
+    "kind": "resume",
+    "title": "Résumé",
+    "pdf": "Rishab-Ohri.pdf",
+    "poster": "resume.png"
+  },
+  "work": {
+    "kind": "section",
+    "title": "Selected work",
+    "nav": "Work",
+    "order": 0,
+    "subtitle": "Computer architecture"
+  },
+  "archive": {
+    "kind": "section",
+    "title": "All projects",
+    "nav": "Projects",
+    "order": 1
+  },
+  "experience": {
+    "kind": "section",
+    "title": "Work experience",
+    "nav": "Experience",
+    "order": 2
+  },
+  "films": {
+    "kind": "section",
+    "title": "Launch films",
+    "nav": "Films",
+    "order": 3
+  },
+  "design": {
+    "kind": "section",
+    "title": "Paid graphic design",
+    "nav": "Design",
+    "order": 4,
+    "description": "Every poster, video and app graphic in this gallery was paid work, either through FunAsiA Radio or as an independent commission.",
+    "url": "https://rishabohri.my.canva.site/"
+  },
+  "about": {
+    "kind": "section",
+    "title": "About me",
+    "nav": "About",
+    "order": 5,
+    "description": "I’m Rishab, a computer engineering student in Dallas graduating in spring 2028. I like projects where I can see or hear the result of a small change in code, whether that’s a robot taking a cleaner turn or a keystroke landing in the right ear.",
+    "art": "dallas.png",
+    "portrait": "portrait.webp"
+  },
+  "line0": {
+    "kind": "fact",
+    "parent": "about",
+    "title": "UT Dallas",
+    "description": "BS in Computer Engineering",
+    "order": 0
+  },
+  "line1": {
+    "kind": "fact",
+    "parent": "about",
+    "title": "FIRST Robotics",
+    "description": "World Championship qualifier",
+    "order": 1
+  },
+  "job0": {
+    "kind": "job",
+    "parent": "experience",
+    "title": "Big Brainbox",
+    "role": "IT Administrator & STEM Teacher",
+    "description": "I manage devices and resolve 100–200 support tickets a month. I also design and teach computer science lessons for more than 100 students.",
+    "date": "May 2025 – Present",
+    "stamp": "B",
+    "order": 0
+  },
+  "job1": {
+    "kind": "job",
+    "parent": "experience",
+    "title": "FunAsiA Radio",
+    "role": "User Research & Audio Engineering Intern",
+    "description": "My paid design work at FunAsiA included event posters and campaign graphics. I also wrote radio scripts and used Python and audience research to help the sales team pitch new clients.",
+    "date": "Mar 2023 – May 2025",
+    "stamp": "F",
+    "order": 1
+  },
+  "job2": {
+    "kind": "job",
+    "parent": "experience",
+    "title": "University of Texas at Dallas",
+    "role": "Machine Learning & AI Research Intern",
+    "description": "",
+    "date": "Jun – Aug 2024",
+    "stamp": "UTD",
+    "order": 2
+  },
+  "job3": {
+    "kind": "job",
+    "parent": "experience",
+    "title": "OnlineJavaBootCampUSA",
+    "role": "Online Java Instructor · Self-employed",
+    "description": "",
+    "date": "Jun – Jul 2023",
+    "stamp": "J",
+    "order": 3
+  },
+  "film0": {
+    "kind": "film",
+    "parent": "films",
+    "title": "Codex Shifter",
+    "description": "Change models and reasoning effort with a gear shift.",
+    "duration": "0:26",
+    "art": "films/shifter.jpg",
+    "video": "films/shifter.mp4",
+    "order": 0
+  },
+  "film1": {
+    "kind": "film",
+    "parent": "films",
+    "title": "Keyboard Sounder",
+    "description": "Hear each keystroke move across the stereo field.",
+    "duration": "0:24",
+    "art": "films/keyboard.jpg",
+    "video": "films/keyboard.mp4",
+    "order": 1
+  },
+  "film2": {
+    "kind": "film",
+    "parent": "films",
+    "title": "Slipeme",
+    "description": "Sort files with swipes and head gestures.",
+    "duration": "0:44",
+    "art": "films/slipeme.jpg",
+    "video": "films/slipeme.mp4",
+    "order": 2
+  },
+  "design0": {
+    "kind": "design",
+    "parent": "design",
+    "art": "silk.webp",
+    "title": "Shravanamasam sale",
+    "meta": "House of Aakriti · Social campaign",
+    "order": 0
+  },
+  "design1": {
+    "kind": "design",
+    "parent": "design",
+    "art": "invitation.webp",
+    "title": "House of Aakriti",
+    "meta": "Trunk show · Video invitation",
+    "body": "",
+    "video": "invitation.mp4",
+    "order": 1
+  },
+  "design2": {
+    "kind": "design",
+    "parent": "design",
+    "art": "sale.webp",
+    "title": "Shravanamasam in motion",
+    "meta": "House of Aakriti · Sale video",
+    "body": "",
+    "video": "sale.mp4",
+    "order": 2
+  },
+  "design3": {
+    "kind": "design",
+    "parent": "design",
+    "art": "newyear.webp",
+    "title": "New Year 2025",
+    "meta": "Tandoori Flame · Holiday campaign",
+    "order": 3
+  },
+  "design4": {
+    "kind": "design",
+    "parent": "design",
+    "art": "giving.webp",
+    "title": "Christmas greetings",
+    "meta": "Tandoori Flame · Holiday campaign",
+    "order": 4
+  },
+  "design5": {
+    "kind": "design",
+    "parent": "design",
+    "art": "show.webp",
+    "title": "Rajiv Thakur",
+    "meta": "The Kapil Sharma Show · Green room sign",
+    "order": 5
+  },
+  "design6": {
+    "kind": "design",
+    "parent": "design",
+    "art": "poster.webp",
+    "title": "Feel every keystroke",
+    "meta": "Keyboard Sounder · Launch graphic",
+    "body": "A mechanical keyboard, a warm paper texture and a few orange keys introduce a product you normally experience through sound.",
+    "order": 6
+  },
+  "design7": {
+    "kind": "design",
+    "parent": "design",
+    "art": "swipe.webp",
+    "title": "Swipe to queue",
+    "meta": "Slipeme · Interaction graphic",
+    "body": "The tilted file card and warm red glow show the action before a user tries it.",
+    "order": 7
+  },
+  "project0": {
+    "title": "Kavach",
+    "category": "AI",
+    "meta": "SwiftUI · Python · NVIDIA Nemotron",
+    "art": "kavach.webp",
+    "repo": "Kavach",
+    "intro": "A scam check you can text to someone you trust.",
+    "body": "Our HackUTD 2026 project lets someone forward a suspicious message and get a plain-language explanation. Community reports inform the check, and family alerts wait for a reply.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 0,
+    "type": "Software"
+  },
+  "project1": {
+    "title": "Copper One",
+    "category": "Apps",
+    "meta": "React · TypeScript · Firebase · Ollama",
+    "art": "copper.svg",
+    "repo": "CopperOne",
+    "intro": "A place for kids to practice saving and budgeting.",
+    "body": "Kids can set savings goals, work through interactive lessons and ask Penny questions. The local AI tutor uses prompts and output checks to keep answers age-appropriate and educational.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 1,
+    "type": "Software"
+  },
+  "project2": {
+    "title": "KSHT Volunteer Log",
+    "category": "Community",
+    "meta": "Next.js · Firebase · TypeScript",
+    "art": "log.svg",
+    "repo": "ksht-volunteer-log",
+    "intro": "A time clock and daily log for volunteer teams.",
+    "body": "Volunteers join an organization by invitation and clock in and out. Organizers can enter time manually, review earlier dates and export daily records to Excel.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 2,
+    "type": "Software"
+  },
+  "project3": {
+    "title": "Neon Pool",
+    "category": "Games",
+    "meta": "Three.js · JavaScript · Web camera",
+    "art": "pool.svg",
+    "repo": "Mii-8-ball-pool-game",
+    "intro": "A 3D pool table with phone and webcam controls.",
+    "body": "The game translates physical motion into a cue stroke. Separate modules handle ball collisions, the player avatars and the sound of a shot.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 3,
+    "type": "Software"
+  },
+  "project4": {
+    "title": "Codex Shifter",
+    "category": "Tools",
+    "meta": "macOS · Swift · JavaScript · Python",
+    "art": "gear.webp",
+    "repo": "CodexShifter",
+    "intro": "A gear selector for changing models and reasoning effort.",
+    "body": "A floating control sits beside the Codex CLI on macOS. Switch settings with the shifter while prompts, output and approvals stay in the terminal.",
+    "demo": "https://codex-shifter.vercel.app/",
+    "kind": "project",
+    "parent": "archive",
+    "order": 4,
+    "type": "Software"
+  },
+  "project5": {
+    "title": "Hybrid RAG Pipeline",
+    "category": "AI",
+    "meta": "Python · Vector search · Ollama",
+    "art": "rag.svg",
+    "repo": "RAGMODEL",
+    "intro": "Ask questions about a dataset in plain language.",
+    "body": "I split source material into chunks, embed them and retrieve passages by cosine similarity. The language model gets those passages as context for its answer.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 5,
+    "type": "Software"
+  },
+  "project6": {
+    "title": "KSHT Café",
+    "category": "Community",
+    "meta": "Next.js · Firebase Realtime Database",
+    "art": "cafe.svg",
+    "repo": "KSHTCAFE",
+    "intro": "A live order board for café staff.",
+    "body": "The app listens for changes in Firebase and displays orders as cards. Staff can update the queue from a shared view.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 6,
+    "type": "Software"
+  },
+  "project7": {
+    "title": "IEEE Volunteer Tracking",
+    "category": "Community",
+    "meta": "Next.js · Firebase · Tailwind CSS",
+    "art": "ieee.svg",
+    "repo": "IEEEVolunteerTracking",
+    "intro": "Track service across multiple organizations.",
+    "body": "The platform separates member and administrator permissions and keeps a record of time adjustments so organizers can review changes.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 7,
+    "type": "Software"
+  },
+  "project8": {
+    "title": "Lectivara",
+    "category": "Tools",
+    "meta": "TypeScript · Dual display",
+    "art": "lect.svg",
+    "repo": "",
+    "intro": "One laptop, two views of a lesson.",
+    "body": "A private teaching workspace runs alongside a synchronized student whiteboard. The board opens in a second window for an extended display.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 8,
+    "type": "Software"
+  },
+  "project9": {
+    "title": "FIRST Robotics",
+    "category": "Hardware",
+    "meta": "Java · WPILib · Team project",
+    "art": "frc.svg",
+    "repo": "EGMROBOTICSPT1",
+    "intro": "Robot controls from two seasons of team code.",
+    "body": "The EGM repositories cover arm extension, rotation, drivetrain control and game-piece handling. The linked Coyotronics project is team work on autonomous path planning.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 9,
+    "type": "Software"
+  },
+  "project10": {
+    "title": "CS Puzzle Quest",
+    "category": "Games",
+    "meta": "HTML · JavaScript",
+    "art": "cs.svg",
+    "repo": "Computer-Science-Fun-Game-HTML",
+    "intro": "Computer science puzzles in a single HTML file.",
+    "body": "A browser game that packages its interface and puzzle logic in one file.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 10,
+    "type": "Software"
+  },
+  "project11": {
+    "title": "Pokémon Battle AI",
+    "category": "AI",
+    "meta": "Python · Reinforcement learning",
+    "art": "battle.svg",
+    "repo": "PokemonRL",
+    "intro": "Comparing ways to choose a move in battle.",
+    "body": "The repository includes damage-based strategies and a reinforcement learning player, with separate utilities for battle decisions.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 11,
+    "type": "Software"
+  },
+  "project12": {
+    "title": "Hollow Knight RL",
+    "category": "AI",
+    "meta": "Python · PPO · Computer vision",
+    "art": "ppo.svg",
+    "repo": "RyujinxHollowKnight_RL",
+    "intro": "A learning agent that plays from screen captures.",
+    "body": "The environment turns captured frames into observations, sends actions to the emulator and computes a reward for the agent. The cover is an illustration of training, not measured performance.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 12,
+    "type": "Software"
+  },
+  "project13": {
+    "title": "Doceys",
+    "category": "Tools",
+    "meta": "Next.js · TypeScript",
+    "art": "docs.svg",
+    "repo": "",
+    "intro": "A browser-based document editor.",
+    "body": "The editor combines a formatting toolbar with individual document pages and sign-in flows.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 13,
+    "type": "Software"
+  },
+  "project14": {
+    "title": "Student VPN Dashboard",
+    "category": "Tools",
+    "meta": "React · TypeScript",
+    "art": "vpn.svg",
+    "repo": "vpnstudentapp",
+    "intro": "A dashboard for comparing VPN servers.",
+    "body": "The app reads server records from a CSV response and separates fields such as latency, speed and current sessions for comparison.",
+    "kind": "project",
+    "parent": "archive",
+    "order": 14,
+    "type": "Software"
+  },
+  "project15": {
+    "title": "Keyboard Sounder",
+    "type": "Software",
+    "meta": "macOS · Swift, Core Audio & C11",
+    "art": "keyboard.webp",
+    "intro": "I wanted the sound of a mechanical keyboard without carrying one around with my MacBook. The app plays a different sample when a key goes down and when it comes back up.",
+    "body": "Each key has a position in the stereo field. A lock-free C11 ring buffer passes commands from Swift to the 48 kHz mixer, so the audio thread can keep playing while new keystrokes arrive.",
+    "repo": "KeyboardSounder",
+    "demo": "https://keyboard-sounder.vercel.app/",
+    "keys": true,
+    "category": "Apps",
+    "kind": "project",
+    "parent": "archive",
+    "order": 15
+  },
+  "spot0": {
+    "kind": "spot",
+    "project": "project15",
+    "parent": "work",
+    "order": 0
+  },
+  "project16": {
+    "title": "Slipeme",
+    "type": "Software",
+    "meta": "iPhone & Mac · SwiftUI, Vision & Core Motion",
+    "art": "slipeme.webp",
+    "extra": "gestures.webp",
+    "intro": "My Downloads folder often has two copies of the same thing, a ZIP file and the folder I unpacked. I built Slipeme to review those files one card at a time, then brought the interaction to my iPhone photo library.",
+    "body": "A double nod queues an item and a head shake keeps it. Motion data from compatible AirPods or a camera drives the gesture controls. I added a review step so a misread gesture can be corrected before anything goes to Trash.",
+    "repo": "slipeme-ios",
+    "demo": "https://slipeme.vercel.app/",
+    "mac": "slipeme",
+    "category": "Apps",
+    "kind": "project",
+    "parent": "archive",
+    "order": 16
+  },
+  "spot1": {
+    "kind": "spot",
+    "project": "project16",
+    "parent": "work",
+    "order": 1
+  },
+  "project17": {
+    "title": "Autonomous Robotic Vacuum",
+    "type": "Hardware",
+    "meta": "Robotics · Embedded C, MSP432",
+    "art": "robot.webp",
+    "extra": "collision.webp",
+    "intro": "In a three-person embedded systems team at UT Dallas, I tested how an autonomous robot handled corners, drift and overlap. The sensor array stood in for the vacuum intake on our prototype.",
+    "body": "The robot follows the taped edge using infrared sensors, then balances wheel encoder counts on straight passes. After a bumper hit, it backs up, turns 180° and switches the next turn direction. Our lab trials took about 84 seconds in safe mode and 60 in fast mode. Safe mode stopped more consistently.",
+    "repo": "eece4370-rslk-vacuum",
+    "visual": "robot",
+    "category": "Hardware",
+    "kind": "project",
+    "parent": "archive",
+    "order": 17
+  },
+  "spot2": {
+    "kind": "spot",
+    "project": "project17",
+    "parent": "work",
+    "order": 2
+  },
+  "project18": {
+    "title": "Circuit 99",
+    "type": "Software",
+    "meta": "iOS · Swift, Canvas & SwiftData",
+    "art": "circuit.webp",
+    "intro": "What if a circuit problem could unlock an elevator? In Circuit 99, players repair networks and adjust components across ten playable floors, from Ohm’s law to Kirchhoff’s rules.",
+    "body": "A Swift solver uses modified nodal analysis and Gaussian elimination with partial pivoting. It recalculates voltage, current and power as the player changes the circuit. A seed keeps each replay reproducible.",
+    "repo": "Circuit99",
+    "visual": "phones",
+    "category": "Games",
+    "kind": "project",
+    "parent": "archive",
+    "order": 18
+  },
+  "spot3": {
+    "kind": "spot",
+    "project": "project18",
+    "parent": "work",
+    "order": 3
+  },
+  "project19": {
+    "title": "8-bit Register Datapath",
+    "type": "Hardware",
+    "repo": "ce4304-register-alu",
+    "lab": true,
+    "meta": "Register file · Verilog, Vivado",
+    "intro": "I built a seven-register datapath with two independent read selectors and a decoder that chooses which register gets the result on the next rising edge.",
+    "body": "I held R2 and R3 at 0xAA and 0xCC and swept all eight operations into R1. The average exposed an important edge case. The sum needs nine bits, so dropping the carry before dividing would give 0x3B instead of 0xBB.",
+    "alu": true,
+    "category": "Hardware",
+    "kind": "project",
+    "parent": "archive",
+    "order": 19,
+    "diagram": "ce4304-register-alu"
+  },
+  "spot4": {
+    "kind": "spot",
+    "project": "project19",
+    "parent": "labs",
+    "order": 4
+  },
+  "project20": {
+    "title": "Signed Booth Multiplier",
+    "lab": true,
+    "repo": "ce4304-booth32",
+    "type": "Hardware",
+    "meta": "Computer architecture · Verilog, Vivado",
+    "intro": "The illustration shows a four-bit example. I built a 32-bit signed multiplier that reuses a single adder and subtractor over 32 iterations. Each step looks at a pair of bits to decide whether to add, subtract or simply shift.",
+    "body": "All five simulation cases passed, including three with negative inputs. Vivado reported 113 LUTs and 136 flip-flops. Under a 10 ns clock constraint, the reported post-synthesis path had +3.494 ns of setup slack.",
+    "calc": true,
+    "category": "Hardware",
+    "kind": "project",
+    "parent": "archive",
+    "order": 20,
+    "diagram": "ce4304-booth32"
+  },
+  "spot5": {
+    "kind": "spot",
+    "project": "project20",
+    "parent": "labs",
+    "order": 5
+  },
+  "project21": {
+    "title": "Floating-Point Multiplier",
+    "type": "Hardware",
+    "meta": "Digital design · Verilog, RTL simulation",
+    "lab": true,
+    "repo": "ce4304-fp32",
+    "intro": "I split single-precision multiplication into sign, exponent and significand logic, followed by normalization and rounding. The 24-bit significand multiplier combines partial products in a carry-save tree.",
+    "body": "All 5,620 checks passed across the adder trees, significand multiplier and eight end-to-end cases. I checked overflow, underflow and invalid-operation signals in simulation. The design used 1,480 LUTs and 99 flip-flops. The reported timing path missed its 10 ns target by 4.925 ns. The next design change I’d test is a pipeline register inside the multiplication path.",
+    "bits": true,
+    "category": "Hardware",
+    "kind": "project",
+    "parent": "archive",
+    "order": 21,
+    "diagram": "ce4304-fp32"
+  },
+  "spot6": {
+    "kind": "spot",
+    "project": "project21",
+    "parent": "labs",
+    "order": 6
+  }
+}

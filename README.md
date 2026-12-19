@@ -6,14 +6,20 @@
 
 My computer engineering work at UT Dallas, from a robot vacuum and Verilog datapaths to native apps for Mac and iPhone. The archive includes interactive demos, design work and launch videos.
 
-## Local preview
+## Portfolio Studio
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root, then open [localhost:8000](http://localhost:8000). No build step is needed.
+The [private editor](https://rishabohri.com/admin) uses owner-only GitHub sign-in. Changes autosave to named drafts. Select fields in the Publish panel to preview them against the current live content. Only the selected changes go to GitHub. Published files remain publicly accessible through Git history even if later hidden or removed from the page.
 
-- `index.html` contains the page, experience and film gallery.
-- `site.js` handles selected projects, illustrations, sound, calculators and media.
-- `archive.js` contains the searchable project catalogue.
-- `style.css` holds the responsive layout.
-- `assets/` and `films/` contain published media, the public résumé and fonts.
+A release creates a commit on main. Vercel builds the site and the editor checks production for the selected version. If it takes longer than expected, check Deployments before retrying. History lists content commits since Studio was introduced, including any commits that did not finish deploying. Restoring content creates a new release and keeps other drafts.
+
+## Development
+
+Run `npm ci`, `npm test` and `npm run build`. Serve the generated site with `python3 -m http.server 8000 --directory dist --bind 127.0.0.1`. Production handles authenticated routes. The static preview has no access to the private store.
+
+- `content.json` stores published records. Keep IDs stable when editing.
+- `studio/render.js` lays out the site. `site.js`, `archive.js` and `silk.js` provide interactive features.
+- `studio/editor.jsx` and `studio/model.js` manage the editor and release selection.
+- `api/studio.js` requires production-only STUDIO_CLIENT_ID, STUDIO_CLIENT_SECRET, STUDIO_SESSION (32 random bytes as hex) and a private BLOB_READ_WRITE_TOKEN. Never commit environment files. The GitHub App callback is https://rishabohri.com/api/studio?op=callback.
+- The uploader accepts JPEG, PNG, WebP, MP4 and a one-page PDF. Files are limited to 35 MB each. Retaining drafts and media consumes storage.
 
 Inter is distributed under the [SIL Open Font License](assets/Inter-LICENSE.txt).
