@@ -79,12 +79,14 @@ svg {
 }
 header {
   position: relative;
-  height: max(560px, 46vw);
-  background:
-    linear-gradient(#b2e0ff calc(100% - 39.8vw), transparent calc(100% - 34vw)),
-    url(assets/lake.webp) bottom center/100% auto no-repeat,
-    #b2e0ff;
   isolation: isolate;
+  height: clamp(560px, 46vw, 920px);
+  background: #aedef8 url(assets/workbench.png) center bottom / 100% 100%
+    no-repeat;
+  image-rendering: pixelated;
+}
+header > * {
+  image-rendering: auto;
 }
 nav,
 .social,
@@ -380,15 +382,64 @@ h3 {
   font-size: 1.1rem;
 }
 
-#about {
-  display: grid;
-  grid-template-columns: 36% 1fr;
-  align-items: center;
-  gap: 9%;
-  border: none;
+#design {
+  border: 0;
 }
-#about > img {
-  border-radius: 20px;
+#about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  padding: clamp(64px, 6vw, 120px) 0 clamp(102px, 9vw, 190px);
+  background: linear-gradient(#fcfcfa, #a2cafa 44%, #a2cafa 80%, #111831);
+}
+#about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(assets/dallas.png) 63% bottom / cover no-repeat;
+  image-rendering: pixelated;
+  mask-image: linear-gradient(transparent, black 25%);
+}
+.bio {
+  width: min(51%, 570px);
+  padding: clamp(26px, 3vw, 46px);
+  border-radius: 32px;
+  border: 1px solid #ffffffc4;
+  background: linear-gradient(130deg, #ffffffbd, #f8fbff94 57%, #fff9edb8);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  backdrop-filter: blur(20px) saturate(125%);
+  box-shadow:
+    inset 0 1px 2px #fff,
+    inset 0 -2px 4px #fff7,
+    0 16px 56px #21244222;
+}
+.bio-title {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.bio-title img {
+  width: clamp(74px, 7vw, 98px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 27%;
+  border-radius: 50%;
+  border: 3px solid #ffffffdd;
+  box-shadow: 0 5px 15px #31426622;
+}
+.bio .line {
+  border-color: #14264426;
+}
+.bio .line span {
+  color: #304157;
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .bio {
+    background: #fffffff0;
+  }
 }
 #about p,
 #detail p {
@@ -412,7 +463,8 @@ h3 {
   margin-top: 22px;
 }
 footer {
-  background: #d8edff;
+  background: #111831;
+  color: #f5f6ff;
   padding: 75px 0 28px;
 }
 footer h2 {
@@ -513,14 +565,6 @@ dialog form {
   border-color: #cd4f10;
 }
 @media (max-width: 1080px) {
-  header {
-    background-size:
-      100% 100%,
-      auto 435px;
-    background-position:
-      center,
-      70% bottom;
-  }
   .intro {
     margin-top: 25px;
   }
@@ -529,15 +573,6 @@ dialog form {
   }
 }
 @media (max-width: 800px) {
-  header {
-    height: 605px;
-    background-size:
-      100% 100%,
-      auto 374px;
-    background-position:
-      center,
-      84% bottom;
-  }
   .intro {
     margin-top: 38px;
   }
@@ -546,14 +581,6 @@ dialog form {
   }
   .lead {
     font-size: 1.12rem;
-  }
-  #about {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  #about > img {
-    width: 56%;
-    max-width: 320px;
   }
 
   .caption small {
@@ -600,22 +627,6 @@ dialog form {
   }
   .social a {
     gap: 6px;
-  }
-  header {
-    height: 575px;
-    background-size:
-      100% 100%,
-      auto 302px;
-    background-position:
-      center,
-      88% bottom;
-  }
-  header:before {
-    content: "";
-    z-index: -1;
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(#b2e0ff 47.4%, transparent 63%);
   }
   #sound {
     bottom: 14px;
@@ -681,28 +692,6 @@ dialog form {
   overflow-wrap: anywhere;
   margin-top: 14px;
 }
-@media (max-width: 1080px) and (min-width: 801px) {
-  header:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(#b2e0ff 22%, transparent 48%);
-  }
-}
-@media (max-width: 800px) and (min-width: 621px) {
-  header:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(#b2e0ff 38%, transparent 59%);
-  }
-}
-
-#about > img {
-  aspect-ratio: 1283/1604;
-}
 
 @media (max-width: 620px) {
   #sound {
@@ -740,30 +729,10 @@ dialog form {
     gap: 13px;
   }
 }
-@media (min-width: 801px) and (max-width: 1080px) {
-  header {
-    background-image:
-      linear-gradient(#b2e0ff 22%, transparent 40%), url(assets/lake.webp);
-  }
-}
 @media (min-width: 2000px) {
-  header {
-    height: 920px;
-    background-size:
-      100% 100%,
-      cover;
-  }
   .intro {
     margin-top: 44px;
   }
-}
-@media (max-width: 800px) {
-  header {
-    background-image:
-      linear-gradient(transparent, transparent), url(assets/lake.webp);
-  }
-}
-@media (min-width: 801px) {
 }
 @media (max-width: 620px) {
   nav .pill svg {
@@ -1271,5 +1240,101 @@ dialog form {
   .moviebar {
     padding: 0 14px;
     font-size: 0.82rem;
+  }
+}
+
+footer .availability i {
+  background: #71dbab;
+  box-shadow: 0 0 0 4px #71dbab24;
+}
+footer .email button {
+  border-color: #becad8;
+}
+footer .email button:hover {
+  background: #ffffff18;
+  color: white;
+}
+@media (min-width: 2000px) {
+  #about:before {
+    background-size: 100% 100%;
+  }
+}
+@media (max-width: 1150px) {
+  header {
+    background-size: max(100%, 917px) 420px;
+    background-position: 60% bottom;
+  }
+  .bio {
+    width: 55%;
+  }
+  #about::before {
+    top: auto;
+    height: 52.7vw;
+    background-size: 115% 100%;
+    background-position: 58% bottom;
+  }
+}
+@media (max-width: 950px) {
+  .bio {
+    width: min(600px, 100%);
+    margin: auto;
+  }
+  #about {
+    padding: 32px 0 37vw;
+  }
+  #about::before {
+    height: 50.4vw;
+    background-size: 110% 100%;
+    background-position: 70% bottom;
+    mask-image: linear-gradient(transparent, black 48%);
+  }
+}
+@media (max-width: 800px) {
+  header {
+    height: 620px;
+    background-size: max(100%, 677px) 310px;
+    background-position: 73% bottom;
+  }
+  #sound {
+    position: static;
+    margin: 24px 0 0 5%;
+  }
+}
+@media (max-width: 620px) {
+  #about {
+    padding: 22px 0 max(220px, 49vw);
+  }
+  #about:before {
+    height: max(320px, 68vw);
+    background-size: auto 100%;
+    background-position: 75% bottom;
+  }
+  .bio {
+    border-radius: 25px;
+    padding: 24px 21px;
+  }
+  .bio-title {
+    gap: 16px;
+  }
+  .bio-title img {
+    width: 68px;
+  }
+  #about p {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .bio .line {
+    align-items: baseline;
+    gap: 10px;
+  }
+  .bio .line strong {
+    flex: none;
+  }
+  .bio .line,
+  .bio .line span {
+    font-size: 0.875rem;
+  }
+  footer {
+    padding-top: 44px;
   }
 }
