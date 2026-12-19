@@ -1,8 +1,8 @@
 # Rishab Ohri · Engineering & Design
 
-[Live portfolio](https://rishab-ohri.vercel.app/) · [Projects](https://rishab-ohri.vercel.app/#archive) · [Launch films](https://rishab-ohri.vercel.app/#films) · [Résumé](https://rishab-ohri.vercel.app/assets/Rishab-Ohri.pdf)
+[Live portfolio](https://rishabohri.com/) · [Projects](https://rishabohri.com/#archive) · [Launch films](https://rishabohri.com/#films) · [Résumé](https://rishabohri.com/assets/Rishab-Ohri.pdf)
 
-[![Rishab Ohri portfolio](assets/portfolio.jpg)](https://rishab-ohri.vercel.app/)
+[![Rishab Ohri portfolio](assets/portfolio.jpg)](https://rishabohri.com/)
 
 My computer engineering work at UT Dallas, from a robot vacuum and Verilog datapaths to native apps for Mac and iPhone. The archive includes interactive demos, design work and launch videos.
 
