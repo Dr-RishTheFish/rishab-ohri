@@ -1392,3 +1392,25 @@ footer .email button:hover {
   .resume-actions .pill {padding:12px;font-size:.83rem}
   .resume-actions .pill svg {margin-right:5px}
 }
+
+.tear-hint {
+  display: none;
+  position: absolute;
+  bottom: 28px;
+  left: 3.3%;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: .01em;
+  color: #25190f;
+  text-shadow: 0 0 4px #ffe0ad, 0 1px 2px #ffe0ad;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(-5deg);
+}
+header:has(canvas) .tear-hint { display: block; }
+@media (max-width: 1150px) {
+  .tear-hint { bottom: 18px; }
+}
+@media (max-width: 800px) {
+  .tear-hint { bottom: 11px; left: 5%; font-size: 12px; }
+}
