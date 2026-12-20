@@ -62,6 +62,13 @@ function openDetail(p) {
         p.demo +
         '">Full demo</a>'
       : "");
+  if (projects.includes(p) && /^[a-z0-9][a-z0-9_-]*$/i.test(p.repo || "")) {
+    const link = document.createElement("a");
+    link.className = "pill";
+    link.href = "/projects/" + p.repo.toLowerCase() + "/";
+    link.textContent = "Project page";
+    detail.append(link);
+  }
   if (p.calc || p.bits) {
     detail.insertAdjacentHTML(
       "beforeend",
@@ -449,3 +456,9 @@ resume.querySelector(".close").onclick = () => resume.close();
 resume.onclick = (event) => {
   if (event.target === resume) resume.close();
 };
+
+const requestedProject = new URLSearchParams(location.search).get("project");
+if (requestedProject) {
+  const match = projects.find(p => p.repo?.toLowerCase() === requestedProject);
+  if (match) openDetail(match);
+}

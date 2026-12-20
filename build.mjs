@@ -1,3 +1,4 @@
+import { projectPages } from "./project-pages.mjs";
 import { build } from "esbuild";
 import {
   readFileSync as read,
@@ -35,7 +36,7 @@ if (d.resume.pdf !== "Rishab-Ohri.pdf")
   cp("assets/" + d.resume.pdf, "dist/assets/Rishab-Ohri.pdf");
 write(
   "dist/index.html",
-  read("index.html", "utf8").replace(
+  read("index.html", "utf8").replace("</head>", () => projectPages(d) + "</head>").replace(
     'id="portfolio-data">',
     () => 'id="portfolio-data">' + JSON.stringify(d).replaceAll("<", "\\u003c"),
   ),
